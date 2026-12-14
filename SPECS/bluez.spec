@@ -6,13 +6,13 @@
 
 # Snapshot generated with:
 # git config tar.tar.xz.command "xz -c"
-# export SHA=`git rev-parse --short HEAD` ; export VERSION=5.86 ; git archive --format=tar.xz -o bluez-$VERSION+1.git$SHA.tar.xz --prefix=bluez-$VERSION+1.git$SHA/ HEAD
+# export SHA=`git rev-parse --short HEAD` ; export VERSION=5.87 ; export SNAP=2 ; git archive --format=tar.xz -o bluez-$VERSION+$SNAP.git$SHA.tar.xz --prefix=bluez-$VERSION+$SNAP.git$SHA/ HEAD
 # as a post-release snapshot, see:
 # https://fedoraproject.org/wiki/PackagingDrafts/TildeVersioning
-%global gitsha 30db66dc971b
+%global gitsha 8750129efca8
 
 Name:    bluez
-Version: 5.87+1.git%{gitsha}
+Version: 5.87+2.git%{gitsha}
 Release: 1%{?dist}
 Summary: Bluetooth utilities
 License: GPL-2.0-or-later
@@ -354,6 +354,10 @@ install emulator/btvirt ${RPM_BUILD_ROOT}/%{_libexecdir}/bluetooth/
 %{_userunitdir}/obex.service
 
 %changelog
+* Wed Sep 09 2026 Bastien Nocera <bnocera@redhat.com> - 5.87+2.git8750129efca8-1
+- Update to 5.87 post-release snapshot #2
+  Resolves: RHEL-254386, RHEL-248612, RHEL-248592
+
 * Thu Jul 16 2026 Bastien Nocera <bnocera@redhat.com> - 5.87+1.git30db66dc971b-1
 - Update to 5.87 post-release snapshot
   Resolves: RHEL-193096
